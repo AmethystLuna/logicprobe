@@ -10,10 +10,10 @@ releases listed in `dsh.compatibility.dshReleases` (author-remediation track
 | Item | Value |
 |---|---|
 | Host | Windows 11 (x64), build 19045 |
-| Node.js | v24.17.0 |
-| npm | 11.13.0 |
+| Node.js | v24.17.0 (earlier rounds) · v24.22.3 (rounds of 2026-12-02) |
+| npm | 11.13.0 (earlier rounds) · 11.19.1 (rounds of 2026-12-02) |
 | pnpm | 11.21.0 |
-| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field and degradation rounds) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-06 (headless round for 0.9.0 on 0.1.7-rc.2) · 2026-10-09 (headless round for 1.0.0 on 0.2.1-alpha.2) · 2026-10-18 (headless round for 1.4.0 on 0.2.1-rc.2 and 0.2.1-rc.1) · 2026-10-24 (headless round for 1.4.2 on 0.2.1-rc.3) · 2026-10-27 (headless round for 1.4.3 on 0.2.1-rc.4) · 2026-10-31 (headless round for 1.4.4 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless round for 1.4.5 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless round for 1.4.6 on 0.2.2-rc.3) · 2026-11-19 (headless round for 1.4.6 on 0.2.2-rc.5) |
+| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field and degradation rounds) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-06 (headless round for 0.9.0 on 0.1.7-rc.2) · 2026-10-09 (headless round for 1.0.0 on 0.2.1-alpha.2) · 2026-10-18 (headless round for 1.4.0 on 0.2.1-rc.2 and 0.2.1-rc.1) · 2026-10-24 (headless round for 1.4.2 on 0.2.1-rc.3) · 2026-10-27 (headless round for 1.4.3 on 0.2.1-rc.4) · 2026-10-31 (headless round for 1.4.4 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless round for 1.4.5 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless round for 1.4.6 on 0.2.2-rc.3) · 2026-11-19 (headless round for 1.4.6 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 1.4.8 on 0.2.3-alpha.2 and 0.2.3-alpha.3) |
 | Package under test | `dsh-logicprobe` 1.4.7 (bundle patch `cordis.patch.yml`, entry id `logicprobe`) |
 
 ## Method (one disposable profile per version)
@@ -194,18 +194,62 @@ carries the `logicprobe:mode` section. The 0.1.5-alpha.2, 0.1.5-rc.1, 0.1.5-rc.2
 
 ## Results
 
-The results fall into twelve groups, kept apart on purpose. The first group is the row measured
-for 1.4.7 on dsh 0.2.2-rc.5. The second group is the rows measured for 1.4.6 on dsh 0.2.2-rc.3.
-The third group is the rows measured for 1.4.5 on dsh 0.2.2-rc.1 and 0.2.2-alpha.3. The fourth
-group is the rows measured for 1.4.4 on dsh 0.2.1-rc.5 and 0.2.2-alpha.2. The fifth group is the
-row measured for 1.4.3 on dsh 0.2.1-rc.4. The sixth group is the row measured for 1.4.2 on dsh
-0.2.1-rc.3. The seventh group is the rows measured for 1.4.0 on dsh 0.2.1-rc.2 and 0.2.1-rc.1.
-The eighth group is the row measured for 1.0.0 on dsh 0.2.1-alpha.2. The ninth group is the row
-measured for 0.9.0 on dsh 0.1.7-rc.2. The tenth group is the row re-measured on the 0.8.x builds
-(0.2.1-alpha.1). The eleventh group is the rows re-measured against the 0.7.1 build on
-2026-09-29. The last group is the rows carried over from earlier rounds. A carried-over row is
-still declared compatible. It was produced by an earlier round's procedure, though, and was not
-re-run against this build, so presenting it as newly verified would overstate the evidence.
+The groups are kept apart on purpose and ordered newest first. Each group names the package
+version and the dsh releases that round measured. A carried-over row is still declared
+compatible. It was produced by an earlier round's procedure, though, and was not re-run against
+this build, so presenting it as newly verified would overstate the evidence.
+
+### Measured on `0.2.3-alpha.2` and `0.2.3-alpha.3` (`1.4.8` on 2026-12-02)
+
+| dsh release | install | host boot | uninstall | rows active | client bundles in `__DSH_BOOT__` | settings namespace served | Web switch |
+|---|---|---:|---:|---|---:|---:|---|
+| 0.2.3-alpha.2 | pass | pass | pass | pass | pass | pass | pass |
+| 0.2.3-alpha.3 | pass | pass | pass | pass | pass | pass | pass |
+
+Each release got its own npm prefix and a fresh `DSH_HOME` under one task scratch root, with
+Node.js 24.22.3 and pnpm 11.21.0. This package, `dsh-embedded-workbench` 0.9.11 and
+`dsh-model-everything` 0.7.2 were added to one disposable `headless` profile with `file:` from
+their checkouts, and later to a `web` profile for the browser checks. The measured checkout
+printed `1.4.7`; 1.4.8 changes only the version, the compatibility declaration and this evidence
+document, and `lib/` is byte-identical.
+
+The composed tree carried the row enabled, with `interaction: follow-approval`:
+
+```text
+# == dsh-logicprobe
+- id: logicprobe
+  name: dsh-logicprobe
+  config:
+    enabled: true
+    interaction: follow-approval
+```
+
+The headless boot with a fake key reached the provider and stopped there with no plugin load
+error:
+
+```text
+[llm-deepseek-api-key] model listing from https://api.deepseek.com/models failed (LlmError: … 401); using the bundled catalog
+dsh: AUTH: Authentication Fails, Your api key: ****test is invalid (request_id: …)
+```
+
+A probe mounted the shipped `lib/` against each release's host packages. It registered every
+`logicprobe_*` tool, discovered the bundled skills through `FileSystemSkillProvider`, registered
+the `logicprobe:mode` prompt context and the `logicprobe` inspect provider, and appended the gate
+to a pre-step decision. `logicprobe_verify` returned `logicprobe/verify/v1` with `verdict: pass`.
+On 0.2.3-alpha.3 the same call ran through the host's dispatch path: `ctx.tools.execute()` over a
+`NativeToolRegistry` returned the report, so the new composable tool registry offers the plugin's
+tools without an adapter.
+
+The Web round opened the Plugins page, found the plugin's bundle page, and toggled the
+gate-injection switch off and back through its reset control. The browser reported no console
+error and no failed request. This is the first round that probed the Web switch on the 0.2.3
+line; the earlier headless rows did not.
+
+`0.2.3-alpha.1` is absent from `dsh.compatibility.dshReleases` on purpose. Its published npm
+package cannot boot: `dsh-app-boot@0.2.3-alpha.1` imports `EntryValidationError` from
+`@deepseek-ai/cordis-plugin-loader`, while `@deepseek-ai/dsh@0.2.3-alpha.1` pins the loader at
+`~1.1.0`, which does not export it. The failure happens before any plugin loads, so the release
+was not measurable and is not claimed.
 
 ### Measured on `0.2.2-rc.5` (`1.4.7` on 2026-11-19)
 
