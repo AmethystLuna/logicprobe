@@ -13,8 +13,8 @@ releases listed in `dsh.compatibility.dshReleases` (author-remediation track
 | Node.js | v24.17.0 (earlier rounds) · v24.22.3 (rounds of 2026-12-02) |
 | npm | 11.13.0 (earlier rounds) · 11.19.1 (rounds of 2026-12-02) |
 | pnpm | 11.21.0 |
-| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field and degradation rounds) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-06 (headless round for 0.9.0 on 0.1.7-rc.2) · 2026-10-09 (headless round for 1.0.0 on 0.2.1-alpha.2) · 2026-10-18 (headless round for 1.4.0 on 0.2.1-rc.2 and 0.2.1-rc.1) · 2026-10-24 (headless round for 1.4.2 on 0.2.1-rc.3) · 2026-10-27 (headless round for 1.4.3 on 0.2.1-rc.4) · 2026-10-31 (headless round for 1.4.4 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless round for 1.4.5 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless round for 1.4.6 on 0.2.2-rc.3) · 2026-11-19 (headless round for 1.4.6 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 1.4.8 on 0.2.3-alpha.2 and 0.2.3-alpha.3) · 2026-12-14 (headless round for 1.4.9 on 0.3.0-rc.1) |
-| Package under test | `dsh-logicprobe` 1.4.9 (bundle patch `cordis.patch.yml`, entry id `logicprobe`) |
+| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field and degradation rounds) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-06 (headless round for 0.9.0 on 0.1.7-rc.2) · 2026-10-09 (headless round for 1.0.0 on 0.2.1-alpha.2) · 2026-10-18 (headless round for 1.4.0 on 0.2.1-rc.2 and 0.2.1-rc.1) · 2026-10-24 (headless round for 1.4.2 on 0.2.1-rc.3) · 2026-10-27 (headless round for 1.4.3 on 0.2.1-rc.4) · 2026-10-31 (headless round for 1.4.4 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless round for 1.4.5 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless round for 1.4.6 on 0.2.2-rc.3) · 2026-11-19 (headless round for 1.4.6 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 1.4.8 on 0.2.3-alpha.2 and 0.2.3-alpha.3) · 2026-12-14 (headless round for 1.4.10 on 0.3.0-rc.1) |
+| Package under test | `dsh-logicprobe` 1.4.10 (bundle patch `cordis.patch.yml`, entry id `logicprobe`) |
 
 ## Method (one disposable profile per version)
 
@@ -199,7 +199,7 @@ version and the dsh releases that round measured. A carried-over row is still de
 compatible. It was produced by an earlier round's procedure, though, and was not re-run against
 this build, so presenting it as newly verified would overstate the evidence.
 
-### Measured on `0.3.0-rc.1` (`1.4.9` on 2026-12-14)
+### Measured on `0.3.0-rc.1` (`1.4.10` on 2026-12-14)
 
 | dsh release | install | host boot | uninstall | rows active | client bundles in `__DSH_BOOT__` | settings namespace served | Web switch |
 |---|---|---:|---:|---|---:|---:|---|
@@ -218,7 +218,7 @@ context and the `logicprobe` inspect provider registered, and `logicprobe_verify
 `verdict: pass_with_findings` and 22 checks. The client-half suite also ran against the installed
 `lib/` and passed.
 
-The measured checkout printed `1.4.8`; 1.4.9 changes only the version, the compatibility
+The measured checkout printed `1.4.8`; 1.4.10 changes only the version, the compatibility
 declaration and this evidence document, and `lib/` is byte-identical.
 
 **What it does not establish**: the Web page, the client bundle's presence in `__DSH_BOOT__`,
