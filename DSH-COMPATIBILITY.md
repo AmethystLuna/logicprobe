@@ -13,8 +13,8 @@ releases listed in `dsh.compatibility.dshReleases` (author-remediation track
 | Node.js | v24.17.0 (earlier rounds) · v24.22.3 (rounds of 2026-12-02) |
 | npm | 11.13.0 (earlier rounds) · 11.19.1 (rounds of 2026-12-02) |
 | pnpm | 11.21.0 |
-| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field and degradation rounds) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-06 (headless round for 0.9.0 on 0.1.7-rc.2) · 2026-10-09 (headless round for 1.0.0 on 0.2.1-alpha.2) · 2026-10-18 (headless round for 1.4.0 on 0.2.1-rc.2 and 0.2.1-rc.1) · 2026-10-24 (headless round for 1.4.2 on 0.2.1-rc.3) · 2026-10-27 (headless round for 1.4.3 on 0.2.1-rc.4) · 2026-10-31 (headless round for 1.4.4 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless round for 1.4.5 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless round for 1.4.6 on 0.2.2-rc.3) · 2026-11-19 (headless round for 1.4.6 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 1.4.8 on 0.2.3-alpha.2 and 0.2.3-alpha.3) · 2026-12-14 (headless round for 1.4.10 on 0.3.0-rc.1) |
-| Package under test | `dsh-logicprobe` 1.4.10 (bundle patch `cordis.patch.yml`, entry id `logicprobe`) |
+| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field and degradation rounds) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-06 (headless round for 0.9.0 on 0.1.7-rc.2) · 2026-10-09 (headless round for 1.0.0 on 0.2.1-alpha.2) · 2026-10-18 (headless round for 1.4.0 on 0.2.1-rc.2 and 0.2.1-rc.1) · 2026-10-24 (headless round for 1.4.2 on 0.2.1-rc.3) · 2026-10-27 (headless round for 1.4.3 on 0.2.1-rc.4) · 2026-10-31 (headless round for 1.4.4 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless round for 1.4.5 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless round for 1.4.6 on 0.2.2-rc.3) · 2026-11-19 (headless round for 1.4.6 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 1.4.8 on 0.2.3-alpha.2 and 0.2.3-alpha.3) · 2026-12-14 (headless round for 1.4.10 on 0.3.0-rc.1) · 2026-12-20 (headless round for 1.4.11 on 0.3.0-rc.4) |
+| Package under test | `dsh-logicprobe` 1.4.11 (bundle patch `cordis.patch.yml`, entry id `logicprobe`) |
 
 ## Method (one disposable profile per version)
 
@@ -198,6 +198,33 @@ The groups are kept apart on purpose and ordered newest first. Each group names 
 version and the dsh releases that round measured. A carried-over row is still declared
 compatible. It was produced by an earlier round's procedure, though, and was not re-run against
 this build, so presenting it as newly verified would overstate the evidence.
+
+### Measured on `0.3.0-rc.4` (`1.4.11` on 2026-12-20)
+
+| dsh release | install | host boot | uninstall | rows active | client bundles in `__DSH_BOOT__` | settings namespace served | Web switch |
+|---|---|---:|---:|---|---:|---:|---|
+| 0.3.0-rc.4 | pass | pass | pass | pass | not probed (headless round) | not probed | not probed |
+
+0.3.0-rc.4 was installed into its own npm prefix (663 packages) under one task scratch root,
+with Node.js 24.23.0, npm 11.21.3 and pnpm 11.21.0, and a fresh `DSH_HOME`. This package was
+packed with `npm pack` and installed as a `file:` tarball into a disposable `headless` profile;
+the sibling tarballs for `dsh-embedded-workbench` and `dsh-model-everything` used the same profile.
+
+The composed tree carried the `logicprobe` row with no refusal, and the headless boot with a fake
+key reached provider authentication and stopped there with no plugin load error. A probe mounted
+the installed `lib/`: all eight `logicprobe_*` tools registered, the `logicprobe:mode` prompt
+context and the `logicprobe` inspect provider registered, and `logicprobe_verify` on
+`tests/engine/fixtures/happy-path.json` returned `logicprobe/verify/v1` with
+`verdict: pass_with_findings` and 22 checks. The client-half suite also ran against the installed
+`lib/` and passed.
+
+The measured checkout printed `1.4.11`; relative to the prior release it changed only the
+version, the compatibility declaration, the 0.3.0-rc.4 development dependency line and this
+evidence document. `lib/` is byte-identical.
+
+**What it does not establish**: the Web page, the client bundle's presence in `__DSH_BOOT__`,
+the settings namespace and the Plugins-page switch (no browser round on 0.3.0-rc.4), and a live
+model session (the boot stops at AUTH).
 
 ### Measured on `0.3.0-rc.1` (`1.4.10` on 2026-12-14)
 

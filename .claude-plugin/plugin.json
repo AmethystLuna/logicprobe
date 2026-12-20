@@ -1,6 +1,6 @@
 {
   "name": "logicprobe",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "description": "Verifies claims about designs and code. Facts go against the source. Behaviour goes through an executable model. Structure diagrams are read as dependency graphs, at one level or several. Two reports can be compared to see whether a change made things worse.",
   "author": {
     "name": "Amethyst Luna",
@@ -8,7 +8,7 @@
   },
   "homepage": "https://github.com/AmethystLuna/logicprobe",
   "repository": "https://github.com/AmethystLuna/logicprobe",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "keywords": [
     "verification",
     "fact-check",
