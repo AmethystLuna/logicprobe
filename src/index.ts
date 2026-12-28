@@ -32,6 +32,7 @@ import type { Context, Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import type {} from '@deepseek-ai/dsh-llm/types'
 import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
 import type { HostCordisInspectProviderRegistration } from '@deepseek-ai/dsh-cordis-host-runner'
 import type { AssembleContext, PromptContext } from '@deepseek-ai/dsh-system-prompt'
@@ -52,7 +53,7 @@ import { ENGINE_SCHEMA_VERSION } from './engine.js'
 // those historical rows to `plugin:<name>`. Declaring the producer-owned kind
 // here keeps the write path and the history guard on one identity, and still
 // compiles against the earlier releases that only declare `plugin`.
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@deepseek-ai/dsh-llm/types' {
   interface MessageSourceMap {
     'plugin:logicprobe': { kind: 'plugin:logicprobe' } & ContextFormed
   }
